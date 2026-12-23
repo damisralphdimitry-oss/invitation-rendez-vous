@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Voilà le plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", sans-serif;
+      color: #382b35;
+      background: #f2eee5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f2eee5;
+    }
+
+    main {
+      width: min(100%, 680px);
+      padding: clamp(28px, 7vw, 52px);
+      text-align: center;
+      background: #fbf9f2;
+      border: 1px solid #e5ded0;
+      border-radius: 2px;
+      box-shadow: 0 10px 35px rgb(70 55 45 / 10%);
+    }
+
+    .icon {
+      margin-bottom: 14px;
+      font-size: 36px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 8vw, 2.7rem);
+      font-weight: 500;
+    }
+
+    .message {
+      margin: 14px 0 24px;
+      color: #6f6269;
+      line-height: 1.6;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: #8c8175;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    form > label {
+      display: block;
+      margin-top: 22px;
+      color: #ad6376;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .plan {
+      margin: 12px 0 24px;
+      color: #641a2d;
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      text-transform: capitalize;
+    }
+
+    .nervous-note {
+      margin: 28px 0;
+      color: #8c8175;
+      font-size: 0.78rem;
+      letter-spacing: 0.13em;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    fieldset {
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    legend {
+      width: 100%;
+      margin-bottom: 18px;
+      color: #8c8175;
+      font-weight: 650;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .time-option {
+      position: relative;
+    }
+
+    .time-option input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .time-option label {
+      display: block;
+      padding: 14px;
+      border: 1px solid #d9d1c3;
+      border-radius: 14px;
+      background: #fbf9f2;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: color 150ms ease, background 150ms ease;
+    }
+
+    .time-option input:checked + label,
+    .time-option label:hover {
+      border-color: #641a2d;
+      color: white;
+      background: #641a2d;
+    }
+
+    .time-option input:focus-visible + label {
+      outline: 3px solid #382b35;
+      outline-offset: 3px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 72px;
+      margin-top: 22px;
+      padding: 13px 4px;
+      border: 0;
+      border-bottom: 1px solid #b9a9a0;
+      border-radius: 0;
+      background: transparent;
+      color: #382b35;
+      font: italic 1rem Georgia, serif;
+      resize: vertical;
+    }
+
+    textarea:focus-visible {
+      outline: 2px solid #7a1830;
+      outline-offset: 3px;
+    }
+
+    button {
+      min-height: 48px;
+      margin-top: 22px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 2px;
+      color: white;
+      background: #641a2d;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    button:focus-visible { outline: 3px solid #382b35; outline-offset: 3px; }
+
+    .reply {
+      min-height: 1.5em;
+      margin: 18px 0 0;
+      color: #8b4058;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 16px;
+      color: #705e66;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 380px) {
+      .time-grid { gap: 8px; }
+      .time-option label { padding: 12px 6px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Presque parfait</p>
+    <h1>Voilà le plan</h1>
+    <p class="plan" id="selected-plan"></p>
+    <p class="nervous-note">Je serai sûrement un peu nerveux, sois indulgente 🙈</p>
+    <p class="message">Quelle heure te conviendrait ?</p>
+    <form action="confirmation.html" method="get">
+      <input id="jour" type="hidden" name="jour">
+      <input id="lieu" type="hidden" name="lieu">
+      <input id="restaurant" type="hidden" name="restaurant">
+      <input id="autre" type="hidden" name="autre">
+      <fieldset>
+        <legend>Choisis une heure</legend>
+        <div class="time-grid">
+          <div class="time-option">
+            <input id="time-16" type="radio" name="heure" value="16:00" required>
+            <label for="time-16">16 h 00</label>
+          </div>
+          <div class="time-option">
+            <input id="time-17" type="radio" name="heure" value="17:00">
+            <label for="time-17">17 h 00</label>
+          </div>
+          <div class="time-option">
+            <input id="time-18" type="radio" name="heure" value="18:00">
+            <label for="time-18">18 h 00</label>
+          </div>
+          <div class="time-option">
+            <input id="time-1930" type="radio" name="heure" value="19:30" required>
+            <label for="time-1930">19 h 30</label>
+          </div>
+          <div class="time-option">
+            <input id="time-20" type="radio" name="heure" value="20:00">
+            <label for="time-20">20 h 00</label>
+          </div>
+          <div class="time-option">
+            <input id="time-2030" type="radio" name="heure" value="20:30">
+            <label for="time-2030">20 h 30</label>
+          </div>
+        </div>
+      </fieldset>
+      <label for="message">Un mot pour moi (facultatif)</label>
+      <textarea id="message" name="message" placeholder="Écris-moi un petit mot…"></textarea>
+      <button type="submit">Confirmer</button>
+    </form>
+    <a class="back" id="back-link" href="choisir-endroit.html">Retour au choix du lieu</a>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const selectedDay = params.get("jour") || "";
+    const selectedPlace = params.get("lieu") || "";
+    const restaurant = params.get("restaurant") || "";
+    const otherPlace = params.get("autre") || "";
+    const formattedDay = selectedDay
+      ? new Intl.DateTimeFormat("fr-FR", {
+          weekday: "long",
+          day: "numeric",
+          month: "long"
+        }).format(new Date(`${selectedDay}T12:00:00`))
+      : "";
+    const placeLabel = selectedPlace === "Resto"
+      ? `Resto${restaurant ? ` — ${restaurant}` : ""}`
+      : selectedPlace === "autre"
+        ? otherPlace
+        : selectedPlace;
+
+    document.querySelector("#jour").value = selectedDay;
+    document.querySelector("#lieu").value = selectedPlace;
+    document.querySelector("#restaurant").value = restaurant;
+    document.querySelector("#autre").value = otherPlace;
+    document.querySelector("#selected-plan").textContent =
+      [formattedDay, placeLabel].filter(Boolean).join(" — ");
+
+    const backParams = new URLSearchParams({ jour: selectedDay });
+    document.querySelector("#back-link").href =
+      `choisir-endroit.html?${backParams.toString()}`;
+  </script>
+</body>
+</html>

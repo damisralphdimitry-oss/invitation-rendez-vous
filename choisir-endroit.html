@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Choisir un endroit</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", sans-serif;
+      color: #382b35;
+      background: #fff7f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe5e8 0, transparent 34%),
+        radial-gradient(ellipse at 88% 82%, #fce8d6 0, transparent 35%),
+        #fff7f2;
+    }
+
+    main {
+      width: min(100%, 520px);
+      padding: clamp(18px, 5vw, 34px);
+      text-align: center;
+      background: rgb(255 255 255 / 90%);
+      border: 1px solid #f4e4e1;
+      border-radius: 28px;
+      box-shadow: 0 24px 70px rgb(95 55 66 / 12%);
+    }
+
+    .icon { margin-bottom: 6px; font-size: 28px; }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 6vw, 2.25rem);
+      font-weight: 500;
+    }
+
+    .message {
+      margin: 8px 0 12px;
+      color: #6f6269;
+      line-height: 1.6;
+    }
+
+    .place-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+    }
+
+    .place-option {
+      position: relative;
+      margin: 0;
+    }
+
+    .place-option input[type="radio"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .place-option label {
+      display: block;
+      min-height: 58px;
+      padding: 12px 8px;
+      border: 1px solid #ead9d9;
+      border-radius: 18px;
+      background: white;
+      cursor: pointer;
+      font-size: clamp(0.92rem, 3.5vw, 1.2rem);
+      font-weight: 700;
+      line-height: 1.25;
+      transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
+    }
+
+    .place-option input:checked + label {
+      border-color: #b64467;
+      color: #98405a;
+      background: #fff0f3;
+      box-shadow: 0 0 0 3px rgb(168 78 104 / 12%);
+    }
+
+    .place-option input:focus-visible + label {
+      outline: 3px solid #382b35;
+      outline-offset: 3px;
+    }
+
+    #place-detail {
+      width: 100%;
+      min-height: 62px;
+      margin: 10px 0 4px;
+      padding: 14px 18px;
+      border: 1px solid #ead9d9;
+      border-radius: 18px;
+      background: white;
+      color: #382b35;
+      font: inherit;
+      font-size: clamp(1rem, 3.6vw, 1.25rem);
+    }
+
+    .optional-field { display: none; }
+    .optional-field.is-visible { display: block; }
+
+    #place-detail::placeholder { color: #817b79; opacity: 1; }
+
+    #place-detail:focus-visible,
+    button:focus-visible { outline: 3px solid #382b35; outline-offset: 3px; }
+
+    button {
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 10px 20px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: #a84e68;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 10px;
+      color: #705e66;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 360px) {
+      body { padding: 12px; }
+      main { padding: 18px 14px; }
+      .place-option label { font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">📍</div>
+    <h1>Où aimerais-tu aller&nbsp;?</h1>
+    <p class="message" id="selected-schedule"></p>
+    <p class="message">Choisis l’endroit qui te ferait plaisir.</p>
+    <form id="place-form" action="choisir-heure.html" method="get">
+      <input id="chosen-day" type="hidden" name="jour">
+      <div class="place-grid" role="radiogroup" aria-label="Choisis un endroit">
+        <div class="place-option">
+          <input id="resto" type="radio" name="lieu" value="Resto" required>
+          <label for="resto">🍽️ Resto</label>
+        </div>
+        <div class="place-option">
+          <input id="funzone" type="radio" name="lieu" value="Funzone">
+          <label for="funzone">🎳 Funzone</label>
+        </div>
+        <div class="place-option">
+          <input id="funworld" type="radio" name="lieu" value="Funworld">
+          <label for="funworld">🎡 Funworld</label>
+        </div>
+        <div class="place-option">
+          <input id="piscine" type="radio" name="lieu" value="Journée piscine">
+          <label for="piscine">🏊 Journée piscine</label>
+        </div>
+        <div class="place-option">
+          <input id="other" type="radio" name="lieu" value="autre">
+          <label for="other">✨ Un autre endroit</label>
+        </div>
+      </div>
+      <input id="place-detail" class="optional-field" type="text" name="autre" disabled>
+      <button type="submit">Continuer</button>
+    </form>
+    <a class="back" href="choisir-jour.html">Retour au choix du jour</a>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const selectedDay = params.get("jour") || "";
+    const form = document.querySelector("#place-form");
+    const otherOption = document.querySelector("#other");
+    const restoOption = document.querySelector("#resto");
+    const placeDetail = document.querySelector("#place-detail");
+    const continueButton = form.querySelector('button[type="submit"]');
+
+    document.querySelector("#chosen-day").value = selectedDay;
+
+    const formattedDay = selectedDay
+      ? new Intl.DateTimeFormat("fr-FR", {
+          weekday: "long",
+          day: "numeric",
+          month: "long"
+        }).format(new Date(`${selectedDay}T12:00:00`))
+      : "";
+    document.querySelector("#selected-schedule").textContent =
+      formattedDay ? `Pour le ${formattedDay}` : "";
+
+    form.querySelectorAll('input[name="lieu"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
+        const isPoolDay = radio.value === "Journée piscine" && radio.checked;
+        form.action = isPoolDay ? "confirmation.html" : "choisir-heure.html";
+        continueButton.textContent = isPoolDay
+          ? "Confirmer la journée piscine"
+          : "Continuer";
+
+        const needsPlaceDetail = restoOption.checked || otherOption.checked;
+        placeDetail.disabled = !needsPlaceDetail;
+        placeDetail.required = needsPlaceDetail;
+        placeDetail.classList.toggle("is-visible", needsPlaceDetail);
+        placeDetail.name = restoOption.checked ? "restaurant" : "autre";
+        placeDetail.placeholder = restoOption.checked
+          ? "Quel restaurant aimerais-tu ?"
+          : "Écris l’endroit que tu proposes";
+        placeDetail.setAttribute(
+          "aria-label",
+          restoOption.checked ? "Restaurant souhaité" : "Autre endroit proposé"
+        );
+        if (needsPlaceDetail) placeDetail.focus();
+      });
+    });
+  </script>
+</body>
+</html>

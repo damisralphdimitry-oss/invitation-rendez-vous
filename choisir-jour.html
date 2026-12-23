@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Choisir le jour</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", sans-serif;
+      color: #382b35;
+      background: #f2eee5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #f2eee5;
+    }
+
+    main {
+      width: min(100%, 680px);
+      padding: clamp(28px, 7vw, 52px);
+      text-align: center;
+      background: #fbf9f2;
+      border: 1px solid #e5ded0;
+      border-radius: 2px;
+      box-shadow: 0 10px 35px rgb(70 55 45 / 10%);
+    }
+
+    .icon { margin-bottom: 14px; font-size: 36px; }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 8vw, 2.7rem);
+      font-weight: 500;
+    }
+
+    p {
+      margin: 14px 0 24px;
+      color: #6f6269;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #ad6376;
+      font-weight: 650;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      min-height: 50px;
+      padding: 12px;
+      border: 1px solid #d9d1c3;
+      border-radius: 2px;
+      background: #fbf9f2;
+      color: #382b35;
+      font: inherit;
+    }
+
+    input:focus-visible,
+    button:focus-visible { outline: 3px solid #382b35; outline-offset: 3px; }
+
+    button {
+      min-height: 48px;
+      margin-top: 18px;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 2px;
+      color: white;
+      background: #641a2d;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 18px;
+      color: #705e66;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">📅</div>
+    <h1>Quel jour serais-tu libre&nbsp;?</h1>
+    <p>Choisis la date qui t’arrange.</p>
+    <form action="choisir-endroit.html" method="get">
+      <label for="jour">Date du rendez-vous</label>
+      <input id="jour" type="date" name="jour" required>
+      <button type="submit">Continuer</button>
+    </form>
+    <a class="back" href="invitation.html">Retour à l’invitation</a>
+  </main>
+  <script>
+    const dateInput = document.querySelector("#jour");
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+    dateInput.min = localToday;
+  </script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Le rendez-vous est prêt</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", sans-serif;
+      color: #382b35;
+      background: #f2eee5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      background: #f2eee5;
+    }
+
+    main {
+      width: min(100%, 760px);
+      padding: clamp(20px, 4vw, 40px);
+      text-align: center;
+      background: #fbf9f2;
+      border: 1px solid #e5ded0;
+      box-shadow: 0 10px 35px rgb(70 55 45 / 10%);
+    }
+
+    .icon {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      place-items: center;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #641a2d;
+      color: #fbf9f2;
+      font-size: 30px;
+      box-shadow: 0 8px 18px rgb(100 26 45 / 18%);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #8c8175;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      color: #641a2d;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 7vw, 3.5rem);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    .summary {
+      margin: 0 0 24px;
+      color: #6f6269;
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.55;
+    }
+
+    .note {
+      max-width: 620px;
+      margin: 0 auto 24px;
+      color: #81786e;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .anticipation {
+      margin: 0 0 20px;
+      color: #641a2d;
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-style: italic;
+    }
+
+    .calendar-button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 1px solid #d9d1c3;
+      border-radius: 2px;
+      background: #f8f5ec;
+      color: #574c45;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .calendar-button:hover { background: #eee8dc; }
+    .calendar-button:focus-visible { outline: 3px solid #641a2d; outline-offset: 3px; }
+
+    .calendar-status {
+      min-height: 1.5em;
+      margin: 8px 0 0;
+      color: #6f6269;
+      font-size: 0.9rem;
+    }
+
+    .back {
+      display: inline-block;
+      margin-top: 12px;
+      color: #705e66;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="icon" aria-hidden="true">♥</div>
+    <p class="eyebrow">C’est noté</p>
+    <h1 id="event-heading"></h1>
+    <div class="summary" id="summary" aria-live="polite"></div>
+    <p class="note" id="note" hidden></p>
+    <p class="note">
+      Ça fait un moment que j’ose pas te le demander. Je suis pas très doué pour ces choses-là…
+      alors je me suis dit : pourquoi pas ? 😊
+    </p>
+    <p class="anticipation">J’ai déjà hâte.</p>
+    <button class="calendar-button" id="calendar-button" type="button">
+      <span aria-hidden="true">▦</span> Ajouter à mon calendrier
+    </button>
+    <p class="calendar-status" id="calendar-status" role="status" aria-live="polite"></p>
+    <a class="back" id="back-link" href="choisir-heure.html">Modifier l’heure</a>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const dateValue = params.get("jour") || "";
+    const time = params.get("heure") || "";
+    const selectedPlace = params.get("lieu") || "";
+    const restaurant = params.get("restaurant") || "";
+    const otherPlace = params.get("autre") || "";
+    const message = params.get("message") || "";
+    const isPoolDay = selectedPlace === "Journée piscine";
+    const dateObject = dateValue ? new Date(`${dateValue}T12:00:00`) : null;
+    const formattedDate = dateObject
+      ? new Intl.DateTimeFormat("fr-FR", {
+          weekday: "long",
+          day: "numeric",
+          month: "long"
+        }).format(dateObject)
+      : "";
+    const place = selectedPlace === "Resto"
+      ? `Resto${restaurant ? ` — ${restaurant}` : ""}`
+      : selectedPlace === "autre"
+        ? otherPlace
+        : selectedPlace;
+
+    const summary = document.querySelector("#summary");
+    const eventDateHeading = [
+      formattedDate,
+      time ? `à ${time.replace(":", " h ")}` : ""
+    ].filter(Boolean).join(" ");
+    document.querySelector("#event-heading").textContent = eventDateHeading || "Notre rendez-vous";
+    [place].forEach((item) => {
+      if (!item) return;
+      const line = document.createElement("div");
+      line.textContent = item;
+      summary.append(line);
+    });
+
+    if (message.trim()) {
+      const note = document.querySelector("#note");
+      note.textContent = `« ${message.trim()} »`;
+      note.hidden = false;
+    }
+
+    function escapeCalendarText(value) {
+      return value
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    }
+
+    function toCalendarDate(date) {
+      const pad = (value) => String(value).padStart(2, "0");
+      return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}00`;
+    }
+
+    document.querySelector("#calendar-button").addEventListener("click", () => {
+      if (!dateValue || (!time && !isPoolDay)) {
+        document.querySelector("#calendar-status").textContent =
+          "La date et l’heure doivent être choisies avant l’ajout au calendrier.";
+        return;
+      }
+
+      const start = new Date(`${dateValue}T00:00:00`);
+      const end = new Date(start);
+      if (isPoolDay) {
+        end.setDate(end.getDate() + 1);
+      } else {
+        const [hours, minutes] = time.split(":").map(Number);
+        start.setHours(hours, minutes, 0, 0);
+        end.setTime(start.getTime());
+        end.setHours(end.getHours() + 2);
+      }
+      const location = selectedPlace === "Resto"
+        ? `Resto${restaurant ? ` — ${restaurant}` : ""}`
+        : selectedPlace === "autre"
+          ? otherPlace
+          : selectedPlace;
+      const description = [
+        "Ça fait un moment que j’ose pas te le demander. Je suis pas très doué pour ces choses-là… alors je me suis dit : pourquoi pas ? 😊",
+        message.trim()
+      ].filter(Boolean).join("\n\n");
+      const calendarEvent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Invitation//Rendez-vous//FR",
+        "CALSCALE:GREGORIAN",
+        "BEGIN:VEVENT",
+        `UID:${Date.now()}@invitation.local`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+        isPoolDay
+          ? `DTSTART;VALUE=DATE:${dateValue.replace(/-/g, "")}`
+          : `DTSTART:${toCalendarDate(start)}`,
+        isPoolDay
+          ? `DTEND;VALUE=DATE:${toCalendarDateOnly(end)}`
+          : `DTEND:${toCalendarDate(end)}`,
+        `SUMMARY:${escapeCalendarText(isPoolDay ? "Journée piscine" : "Notre rendez-vous")}`,
+        `LOCATION:${escapeCalendarText(location)}`,
+        `DESCRIPTION:${escapeCalendarText(description)}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const file = new Blob([calendarEvent], { type: "text/calendar;charset=utf-8" });
+      const downloadLink = document.createElement("a");
+      downloadLink.href = URL.createObjectURL(file);
+      downloadLink.download = "notre-rendez-vous.ics";
+      downloadLink.click();
+      URL.revokeObjectURL(downloadLink.href);
+      document.querySelector("#calendar-status").textContent =
+        "Le fichier calendrier est téléchargé. Ouvre-le pour l’ajouter à ton agenda.";
+    });
+
+    function toCalendarDateOnly(date) {
+      const pad = (value) => String(value).padStart(2, "0");
+      return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
+    }
+
+    const backParams = new URLSearchParams({
+      jour: dateValue,
+      lieu: selectedPlace,
+      restaurant,
+      autre: otherPlace,
+      message
+    });
+    const backLink = document.querySelector("#back-link");
+    if (isPoolDay) {
+      backLink.href = `choisir-endroit.html?jour=${encodeURIComponent(dateValue)}`;
+      backLink.textContent = "Modifier le lieu";
+    } else {
+      backLink.href = `choisir-heure.html?${backParams.toString()}`;
+    }
+  </script>
+</body>
+</html>
